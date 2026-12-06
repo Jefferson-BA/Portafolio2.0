@@ -23,18 +23,18 @@ export const projects: Project[] = [
     ],
     demoUrl: '', // URL de la demo publicada.
     githubUrl: '', // URL del repositorio.
-    featured: true,
+    featured: false,
+    status: 'experience' as const,
   },
   {
     slug: 'edtech',
-    title: 'EdTech',
+    title: 'Yachiva',
     category: 'Proyecto académico · Educación',
     role: 'Desarrollador full stack',
     description:
       'Plataforma de preparación preuniversitaria para estudiantes de cuarto y quinto de secundaria y egresados. Incluye simulacros con diagnóstico, cuadernillos de práctica y asistencia personalizada con inteligencia artificial.',
-    image: '/projects/edtech.svg',
-    imageNote:
-      'Portada ilustrativa del proyecto; no es una captura de la plataforma.',
+    image: '/projects/yachiva.jpg',
+    imageNote: 'Vista previa de la página de inicio de Yachiva.',
     technologies: [
       'Next.js',
       'React',
@@ -48,20 +48,20 @@ export const projects: Project[] = [
       'Simulacros con diagnóstico y biblioteca de cuadernillos de práctica.',
       'Asistencia con inteligencia artificial según las preferencias del estudiante.',
     ],
-    demoUrl: '', // URL de la demo publicada.
+    demoUrl: 'https://yachiva.online',
     githubUrl: '', // URL del repositorio.
     featured: true,
+    status: 'published' as const,
   },
   {
     slug: 'hoja-de-parra-spitz',
-    title: 'Hoja de Parra Spitz',
+    title: 'Parra Spitz',
     category: 'Proyecto académico · Gastronomía',
     role: 'Desarrollador full stack',
     description:
       'Sistema web de gestión para un restaurante buffet, enfocado en reservas, pagos y procesos operativos. Incluye herramientas administrativas y reportes de ventas.',
-    image: '/projects/hoja-de-parra.svg',
-    imageNote:
-      'Portada ilustrativa del proyecto; no es una captura del sistema.',
+    image: '/projects/parraspitz.jpg',
+    imageNote: 'Vista previa de la página de inicio de Parra Spitz.',
     technologies: [], // El CV no especifica el stack de este proyecto.
     highlights: [
       'Gestión de reservas y optimización de procesos operativos del restaurante.',
@@ -69,9 +69,10 @@ export const projects: Project[] = [
       'Funcionalidades administrativas para la gestión del negocio.',
       'Generación de reportes de ventas.',
     ],
-    demoUrl: '', // URL de la demo publicada.
+    demoUrl: 'https://parraspitz.online',
     githubUrl: '', // URL del repositorio.
     featured: true,
+    status: 'published' as const,
   },
   {
     slug: 'wasiok',
@@ -92,6 +93,7 @@ export const projects: Project[] = [
     demoUrl: '', // URL de la demo publicada.
     githubUrl: '', // URL del repositorio.
     featured: true,
+    status: 'development' as const,
   },
 ].map((project) => ({
   ...project,

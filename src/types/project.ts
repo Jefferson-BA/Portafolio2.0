@@ -7,6 +7,7 @@ export interface Project {
   demoUrl?: string;
   githubUrl?: string;
   featured: boolean;
+  status: 'published' | 'development' | 'experience';
   category: string;
   role: string;
   period?: string;

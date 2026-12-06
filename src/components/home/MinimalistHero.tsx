@@ -14,7 +14,7 @@ import {
 } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import HeroBackground from './HeroBackground';
-import ProfileCard from '@/components/profile/ProfileCard';
+import ProfilePortrait from '@/components/profile/ProfilePortrait';
 import { personalInfo, socialLinks } from '@/data/profile';
 
 interface MinimalistHeroProps {
@@ -77,7 +77,7 @@ export default function MinimalistHero({
         </motion.div>
 
         <motion.div className="minimalist-visual" {...reveal(0)}>
-          <ProfileCard />
+          <ProfilePortrait />
         </motion.div>
 
         <motion.div {...reveal(0.35)} className="minimalist-heading">

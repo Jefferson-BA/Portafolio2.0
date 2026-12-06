@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { FiArrowUpRight, FiDownload } from 'react-icons/fi';
 import { personalInfo } from '@/data/profile';
 import { projects } from '@/data/projects';
-import ProfileCard from '@/components/profile/ProfileCard';
+import ProfilePortrait from '@/components/profile/ProfilePortrait';
 
 export const metadata: Metadata = {
   title: 'Sobre mí',
@@ -16,7 +16,7 @@ export default function AboutPage() {
     <div className="shell page-content">
       <p className="eyebrow">02 / UN POCO SOBRE MÍ</p>
       <div className="about-grid">
-        <ProfileCard />
+        <ProfilePortrait />
         <div>
           <h1>
             Detrás de

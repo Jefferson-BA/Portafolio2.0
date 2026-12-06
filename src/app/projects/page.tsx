@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description: 'Explora los proyectos de Jefferson en una galería interactiva.',
 };
 export default function ProjectsPage() {
+  const portfolioProjects = projects.filter((project) => project.featured);
   return (
     <div className="shell page-content">
       <p className="eyebrow">01 / PORTAFOLIO</p>
@@ -17,9 +18,9 @@ export default function ProjectsPage() {
         Una mirada a cada proyecto. Explora el carrusel y descubre los detalles.
       </p>
       <ProjectGallery />
-      {projects.length > 0 && (
+      {portfolioProjects.length > 0 && (
         <div className="project-grid">
-          {projects.map((project, index) => (
+          {portfolioProjects.map((project, index) => (
             <ProjectCard
               key={project.slug}
               project={project}

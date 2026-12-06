@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FiArrowUpRight } from 'react-icons/fi';
+import Logo from './Logo';
 const links = [
   { href: '/', label: 'Inicio' },
   { href: '/projects', label: 'Proyectos' },
@@ -13,9 +14,7 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="shell nav-inner">
-        <Link className="wordmark" href="/" aria-label="Jefferson, inicio">
-          j<span>.</span>
-        </Link>
+        <Logo />
         <nav aria-label="Navegación principal">
           {links.map((link) => (
             <Link

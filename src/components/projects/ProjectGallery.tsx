@@ -13,11 +13,13 @@ const CircularCarousel = dynamic(() => import('./CircularCarousel'), {
   ssr: false,
 });
 
-const items = projects.map((project) => ({
+const portfolioProjects = projects.filter((project) => project.featured);
+const items = portfolioProjects.map((project) => ({
   src: project.image,
   title: project.title,
-  subtitle: project.role,
-  alt: `Portada ilustrativa de ${project.title}`,
+  subtitle:
+    project.status === 'development' ? 'En desarrollo' : 'Demo disponible',
+  alt: `Vista previa de ${project.title}`,
 }));
 
 export default function ProjectGallery() {
@@ -26,13 +28,13 @@ export default function ProjectGallery() {
   const ref = useRef<HTMLDivElement>(null);
   const enabled = useDeferredVisual(ref);
   const router = useRouter();
-  const project = projects[active];
+  const project = portfolioProjects[active];
   if (!project) return null;
 
   return (
     <div ref={ref} className="project-gallery">
       <div className="gallery-topline">
-        <span>WEB Y MÓVIL · SELECCIÓN DE PROYECTOS</span>
+        <span>PROYECTOS WEB · VISTAS PREVIAS</span>
         <button
           onClick={() => setPlaying(!playing)}
           aria-label={playing ? 'Pausar carrusel' : 'Reanudar carrusel'}
@@ -60,7 +62,7 @@ export default function ProjectGallery() {
             cornerRadius={12}
             onChange={setActive}
             onItemClick={(_, index) =>
-              router.push(`/projects/${projects[index].slug}`)
+              router.push(`/projects/${portfolioProjects[index].slug}`)
             }
           />
         ) : (
@@ -86,12 +88,26 @@ export default function ProjectGallery() {
             {String(items.length).padStart(2, '0')} · {project.category}
           </span>
           <h3>{project.title}</h3>
-          <p>{project.role}</p>
+          <p>
+            {project.status === 'development'
+              ? 'En desarrollo'
+              : 'Publicado · Demo disponible'}
+          </p>
         </div>
+        {project.status === 'published' && project.demoUrl && (
+          <a
+            className="button button-primary gallery-demo"
+            href={project.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver demo <FiArrowUpRight />
+          </a>
+        )}
         <Link
           className="circle-link"
           href={`/projects/${project.slug}`}
-          aria-label={`Ver detalles de ${project.title}`}
+          aria-label={`Vista previa de ${project.title}`}
         >
           <FiArrowUpRight />
         </Link>
@@ -101,8 +117,9 @@ export default function ProjectGallery() {
         </span>
       </div>
       <p className="template-note">
-        Portadas ilustrativas de los proyectos. Selecciona una para conocer mi
-        participación.
+        {project.status === 'development'
+          ? 'Proyecto en desarrollo. La demo estará disponible próximamente.'
+          : 'Captura del sitio publicado. Abre la demo para explorar el proyecto.'}
       </p>
     </div>
   );

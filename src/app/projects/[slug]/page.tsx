@@ -34,6 +34,13 @@ export default async function ProjectDetailPage({ params }: Props) {
       <article>
         <p className="eyebrow detail-category">{project.category}</p>
         <h1 className="detail-title">{project.title}</h1>
+        <p className="project-status">
+          {project.status === 'development'
+            ? 'En desarrollo'
+            : project.status === 'published'
+              ? 'Publicado · Demo disponible'
+              : 'Experiencia laboral'}
+        </p>
         <div className="project-meta">
           <span>{project.role}</span>
           {project.period && <span>{project.period}</span>}
@@ -42,36 +49,46 @@ export default async function ProjectDetailPage({ params }: Props) {
           <div className="detail-cover">
             <Image
               src={project.image}
-              alt={`Portada ilustrativa de ${project.title}`}
+              alt={`Vista previa de ${project.title}`}
               fill
               priority
               sizes="(max-width: 768px) 100vw, 1200px"
-              className="object-cover"
+              className="object-contain"
             />
           </div>
           <figcaption className="image-note">{project.imageNote}</figcaption>
         </figure>
-        <p className="detail-copy">{project.description}</p>
-        <section className="detail-section">
-          <h2>Mi participación</h2>
-          <ul className="project-highlights">
-            {project.highlights.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
-        {project.technologies.length > 0 && (
-          <section className="detail-section">
-            <h2>Tecnologías utilizadas</h2>
-            <div className="skills">
-              {project.technologies.map((tech) => (
-                <span key={tech}>{tech}</span>
-              ))}
-            </div>
-          </section>
+        {project.status === 'experience' && (
+          <>
+            <p className="detail-copy">{project.description}</p>
+            <section className="detail-section">
+              <h2>Mi participación</h2>
+              <ul className="project-highlights">
+                {project.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+            {project.technologies.length > 0 && (
+              <section className="detail-section">
+                <h2>Tecnologías utilizadas</h2>
+                <div className="skills">
+                  {project.technologies.map((tech) => (
+                    <span key={tech}>{tech}</span>
+                  ))}
+                </div>
+              </section>
+            )}
+          </>
+        )}
+        {project.status === 'development' && (
+          <p className="detail-copy">
+            Este proyecto está en desarrollo. La demo estará disponible
+            próximamente.
+          </p>
         )}
         <div className="hero-actions">
-          {project.demoUrl && (
+          {project.status === 'published' && project.demoUrl && (
             <a
               className="button button-primary"
               href={project.demoUrl}
@@ -81,19 +98,6 @@ export default async function ProjectDetailPage({ params }: Props) {
               Ver demo <FiArrowUpRight />
             </a>
           )}
-          {project.githubUrl && (
-            <a
-              className="button button-quiet"
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Ver código <FiArrowUpRight />
-            </a>
-          )}
-          <Link href="/contact" className="text-link">
-            Conversemos sobre este proyecto <FiArrowUpRight />
-          </Link>
         </div>
       </article>
     </div>

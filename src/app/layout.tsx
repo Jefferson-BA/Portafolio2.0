@@ -10,6 +10,11 @@ export const metadata: Metadata = {
     template: `%s | ${personalInfo.fullName}`,
   },
   description: personalInfo.description,
+  icons: {
+    icon: { url: '/images/logo.png', type: 'image/png' },
+    shortcut: '/images/logo.png',
+    apple: '/images/logo.png',
+  },
   authors: [{ name: personalInfo.fullName }],
   openGraph: {
     type: 'website',

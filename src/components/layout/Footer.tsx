@@ -1,12 +1,11 @@
 import Link from 'next/link';
 import { personalInfo, socialLinks } from '@/data/profile';
 import { FiArrowUpRight } from 'react-icons/fi';
+import Logo from './Logo';
 export default function Footer() {
   return (
     <footer className="site-footer shell">
-      <Link className="wordmark" href="/">
-        j<span>.</span>
-      </Link>
+      <Logo />
       <p>
         © {new Date().getFullYear()} {personalInfo.name}
       </p>
